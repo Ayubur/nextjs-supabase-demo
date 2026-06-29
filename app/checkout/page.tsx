@@ -38,11 +38,7 @@ export default function CheckoutPage() {
       setLoading(true);
 
       const { data, error } = await createOrderAction({
-        items: items.map((item) => ({
-          productId: item.id,
-          price: item.price,
-          quantity: item.quantity,
-        })),
+        cartItems: items,
         total_amount: getTotalPrice(),
       });
 
